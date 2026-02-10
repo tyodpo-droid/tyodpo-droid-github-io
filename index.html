@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supakarn Pingpong | อุปกรณ์ปิงปองครบวงจร</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+        body { font-family: 'Kanit', sans-serif; background-color: #fffafa; }
+        .bg-gradient-custom { background: linear-gradient(135deg, #e11d48 0%, #f97316 100%); }
+        .hidden-section { display: none; }
+        .nav-link { cursor: pointer; transition: all 0.3s; }
+        .nav-link:hover { color: #fde047; }
+        .product-card { transition: transform 0.3s, box-shadow 0.3s; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <nav class="bg-gradient-custom text-white shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold flex items-center nav-link" onclick="navigateTo('home')">
+                <i class="fas fa-table-tennis-paddle-ball mr-2 text-yellow-300 text-3xl"></i>
+                <span>SUPAKARN <span class="text-yellow-200">PINGPONG</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 items-center font-medium">
+                <span onclick="navigateTo('home')" class="nav-link">หน้าหลัก</span>
+                <span onclick="navigateTo('products')" class="nav-link">เลือกซื้อสินค้า</span>
+                <span onclick="navigateTo('login')" id="nav-user" class="nav-link">เข้าสู่ระบบ</span>
+                <div class="relative nav-link" onclick="navigateTo('cart')">
+                    <i class="fas fa-shopping-basket text-2xl"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-3 bg-white text-red-600 text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center border-2 border-red-600">0</span>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <i class="fas fa-bars text-2xl cursor-pointer" onclick="showToast('เมนูมือถือเปิดใช้งาน')"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION: HOME -->
+    <section id="home-section" class="active-section">
+        <div class="relative h-[500px] flex items-center justify-center text-center text-white overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1511067007398-7e4b90cfa4bc?auto=format&fit=crop&w=1600" class="absolute inset-0 w-full h-full object-cover brightness-50" alt="Home Banner">
+            <div class="relative z-10 px-4">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 drop-shadow-lg">SUPAKARN PINGPONG</h1>
+                <p class="text-xl md:text-2xl mb-8 font-light">อุปกรณ์ปิงปองคุณภาพดีที่สุดในราคาที่คุณพึงพอใจ</p>
+                <button onclick="navigateTo('products')" class="bg-white text-red-600 px-10 py-4 rounded-full font-bold text-lg hover:bg-yellow-300 transition-all shadow-xl">เริ่มต้นช้อปปิ้ง <i class="fas fa-arrow-right ml-2"></i></button>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
+                <i class="fas fa-truck-fast text-5xl text-orange-500 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">ส่งไว ทั่วไทย</h3>
+                <p class="text-gray-500">แพ็คของและจัดส่งทุกวัน มั่นใจได้รับของเร็ว</p>
+            </div>
+            <div class="p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
+                <i class="fas fa-shield-halved text-5xl text-red-500 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">ประกันของแท้ 100%</h3>
+                <p class="text-gray-500">สินค้าจากแบรนด์ดังระดับโลก มั่นใจคุณภาพ</p>
+            </div>
+            <div class="p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
+                <i class="fas fa-headset text-5xl text-blue-500 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">ปรึกษาฟรี</h3>
+                <p class="text-gray-500">สอบถามเทคนิคหรือเลือกอุปกรณ์ได้ตลอด</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: PRODUCTS (5 Items) -->
+    <section id="products-section" class="hidden-section container mx-auto px-4 py-12">
+        <div class="flex justify-between items-center mb-10">
+            <h2 class="text-3xl font-bold text-gray-800">เลือกซื้อสินค้า</h2>
+            <div class="text-gray-500">รายการสินค้าทั้งหมด <span class="text-red-600 font-bold">5</span> รายการ</div>
+        </div>
+        <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            <!-- สินค้าจะถูก Generate โดย JavaScript -->
+        </div>
+    </section>
+
+    <!-- SECTION: LOGIN / REGISTER -->
+    <section id="login-section" class="hidden-section container mx-auto px-4 py-20 flex justify-center">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-md border-t-8 border-red-600">
+            <div class="flex mb-8 space-x-4 border-b">
+                <button onclick="toggleAuthMode('login')" id="login-tab-btn" class="flex-1 py-3 font-bold text-red-600 border-b-4 border-red-600">เข้าสู่ระบบ</button>
+                <button onclick="toggleAuthMode('register')" id="register-tab-btn" class="flex-1 py-3 font-bold text-gray-400">สมัครสมาชิก</button>
+            </div>
+            
+            <div id="login-form-div">
+                <form onsubmit="handleAuth(event, 'เข้าสู่ระบบ')">
+                    <div class="mb-5">
+                        <label class="block text-gray-600 text-sm mb-1 ml-1">อีเมลผู้ใช้งาน</label>
+                        <input type="email" required class="w-full px-5 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 bg-gray-50" placeholder="yourname@email.com">
+                    </div>
+                    <div class="mb-8">
+                        <label class="block text-gray-600 text-sm mb-1 ml-1">รหัสผ่าน</label>
+                        <input type="password" required class="w-full px-5 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 bg-gray-50" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-custom text-white py-4 rounded-xl font-bold text-lg hover:shadow-lg transition">ยืนยันการเข้าสู่ระบบ</button>
+                </form>
+            </div>
+
+            <div id="register-form-div" class="hidden">
+                <form onsubmit="handleAuth(event, 'สมัครสมาชิก')">
+                    <div class="mb-4">
+                        <label class="block text-gray-600 text-sm mb-1 ml-1">ชื่อ-นามสกุล</label>
+                        <input type="text" id="reg-name" required class="w-full px-5 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 bg-gray-50" placeholder="ระบุชื่อของคุณ">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-600 text-sm mb-1 ml-1">อีเมล</label>
+                        <input type="email" required class="w-full px-5 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 bg-gray-50" placeholder="your@email.com">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-600 text-sm mb-1 ml-1">รหัสผ่าน</label>
+                        <input type="password" required class="w-full px-5 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 bg-gray-50" placeholder="ตั้งรหัสผ่าน">
+                    </div>
+                    <button type="submit" class="w-full bg-orange-500 text-white py-4 rounded-xl font-bold text-lg hover:shadow-lg transition">สร้างบัญชีผู้ใช้ใหม่</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: CART -->
+    <section id="cart-section" class="hidden-section container mx-auto px-4 py-16">
+        <h2 class="text-4xl font-bold mb-10 text-gray-800"><i class="fas fa-shopping-cart mr-4 text-red-600"></i>รายการในตะกร้า</h2>
+        <div class="flex flex-col lg:flex-row gap-12">
+            <div class="lg:w-2/3">
+                <div id="cart-items-container" class="space-y-4">
+                    <!-- รายการจะถูกแสดงผ่าน JS -->
+                </div>
+            </div>
+            <div class="lg:w-1/3">
+                <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+                    <h3 class="text-2xl font-bold mb-6">สรุปรายการ</h3>
+                    <div class="flex justify-between mb-4 text-lg">
+                        <span class="text-gray-500">ราคารวม</span>
+                        <span id="subtotal-el" class="font-bold">฿0</span>
+                    </div>
+                    <div class="flex justify-between mb-6 text-lg border-b pb-4">
+                        <span class="text-gray-500">ค่าจัดส่ง</span>
+                        <span class="text-green-500 font-bold">ฟรีทั่วไทย</span>
+                    </div>
+                    <div class="flex justify-between text-3xl font-extrabold text-red-600 mb-10">
+                        <span>ยอดจ่าย</span>
+                        <span id="grand-total-el">฿0</span>
+                    </div>
+                    <button onclick="navigateTo('payment')" class="w-full bg-gradient-custom text-white py-5 rounded-2xl font-bold text-xl hover:scale-105 transition shadow-lg">ยืนยันและชำระเงิน</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: PAYMENT -->
+    <section id="payment-section" class="hidden-section container mx-auto px-4 py-16 max-w-4xl">
+        <div class="bg-white rounded-3xl shadow-2xl p-10 text-center border-t-8 border-orange-500">
+            <h2 class="text-4xl font-bold mb-10 text-gray-800">การชำระเงิน</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center mb-10">
+                <div class="p-6 bg-red-50 rounded-2xl border-2 border-dashed border-red-200">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=SupakarnPingpong-PromptPay" alt="QR Code Payment" class="mx-auto mb-6 shadow-md border-4 border-white">
+                    <p class="font-bold text-2xl text-red-600 mb-2">QR พร้อมเพย์</p>
+                    <p class="text-gray-600">สแกนชำระเงินได้ทุกแอปธนาคาร</p>
+                </div>
+                <div class="text-left space-y-6">
+                    <div>
+                        <h4 class="font-bold text-gray-400 uppercase text-xs tracking-widest mb-1">บัญชีธนาคาร</h4>
+                        <p class="text-2xl font-bold text-gray-800">กสิกรไทย (K-Bank)</p>
+                        <p class="text-xl text-gray-700">เลขบัญชี: <span class="text-red-600 font-mono">012-3-45678-9</span></p>
+                        <p class="text-gray-700">ชื่อบัญชี: บจก. ศุภกานต์ ปิงปอง</p>
+                    </div>
+                    <div class="pt-4">
+                        <label class="block font-bold mb-3 text-gray-700">หลักฐานการโอน (สลิป)</label>
+                        <input type="file" class="w-full p-4 border rounded-2xl bg-gray-50 cursor-pointer">
+                    </div>
+                </div>
+            </div>
+            <button onclick="finishOrder()" class="bg-green-600 text-white px-16 py-5 rounded-2xl font-bold text-2xl shadow-xl hover:bg-green-700 transition">แจ้งชำระเงินเรียบร้อย <i class="fas fa-check-double ml-2"></i></button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 mt-20">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <h4 class="text-3xl font-bold mb-6 text-red-500">SUPAKARN <span class="text-white">PINGPONG</span></h4>
+                <p class="text-gray-400 text-lg leading-relaxed">เราคือศูนย์รวมอุปกรณ์ปิงปองชั้นนำ มุ่งมั่นนำเสนอสินค้าคุณภาพระดับโปรเฟสชันนัล เพื่อนักกีฬาทุกระดับในราคายุติธรรม</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-6">เมนู</h4>
+                <ul class="text-gray-400 space-y-3">
+                    <li onclick="navigateTo('home')" class="cursor-pointer hover:text-white transition">หน้าหลัก</li>
+                    <li onclick="navigateTo('products')" class="cursor-pointer hover:text-white transition">สินค้าทั้งหมด</li>
+                    <li class="cursor-pointer hover:text-white transition">บทความ/ความรู้</li>
+                    <li class="cursor-pointer hover:text-white transition">เกี่ยวกับเรา</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-6">ติดต่อ</h4>
+                <p class="text-gray-400 mb-3"><i class="fas fa-map-marker-alt mr-2 text-red-500"></i> สาขารังสิต และ สาขาสาทร</p>
+                <p class="text-gray-400 mb-3"><i class="fas fa-phone mr-2 text-red-500"></i> 02-XXX-XXXX</p>
+                <div class="flex space-x-4 mt-6">
+                    <i class="fab fa-facebook text-3xl cursor-pointer hover:text-blue-500"></i>
+                    <i class="fab fa-line text-3xl cursor-pointer hover:text-green-500"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast UI -->
+    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-8 py-4 rounded-full shadow-2xl transition-all transform translate-y-20 opacity-0 z-[100] flex items-center space-x-3">
+        <i class="fas fa-info-circle text-yellow-400"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <script>
+        // ข้อมูลสินค้า 5 อย่าง (เน้นภาพลูกปิงปองที่ชัดเจน)
+        const products = [
+            { 
+                id: 1, 
+                name: "ไม้ปิงปอง All-Round", 
+                price: 1200, 
+                img: "https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=400", 
+                tag: "Recommend" 
+            },
+            { 
+                id: 2, 
+                name: "รองเท้าปิงปอง Speed-Step", 
+                price: 2900, 
+                img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400", 
+                tag: "" 
+            },
+            { 
+                id: 3, 
+                name: "ลูกปิงปอง Pro 3-Star (แพ็ค 6)", 
+                price: 420, 
+                img: "https://images.unsplash.com/photo-1584813539806-2538b8d918c6?auto=format&fit=crop&w=600&q=80", 
+                tag: "Hot Item" 
+            },
+            { 
+                id: 4, 
+                name: "โต๊ะปิงปอง Pro-Tournament", 
+                price: 18500, 
+                img: "https://images.unsplash.com/photo-1609710228159-0fa9bd7c0827?auto=format&fit=crop&w=600&q=80", 
+                tag: "Best Seller" 
+            },
+            { 
+                id: 5, 
+                name: "ไม้ปิงปองระดับโลก (Carbon X)", 
+                price: 8900, 
+                img: "https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=401", 
+                tag: "World Class" 
+            }
+        ];
+
+        let cart = [];
+        let user = null;
+
+        // Navigation Function
+        function navigateTo(section) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden-section'));
+            document.getElementById(`${section}-section`).classList.remove('hidden-section');
+            window.scrollTo(0,0);
+        }
+
+        // Generate Products UI
+        function renderProducts() {
+            const container = document.getElementById('product-list');
+            container.innerHTML = products.map(p => `
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 p-4">
+                    <div class="relative h-48 flex items-center justify-center bg-gray-50 rounded-xl mb-4 overflow-hidden">
+                        ${p.tag ? `<span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase z-10">${p.tag}</span>` : ''}
+                        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-1">${p.name}</h3>
+                    <p class="text-red-600 font-bold text-xl mb-4">฿${p.price.toLocaleString()}</p>
+                    <button onclick="addToCart(${p.id})" class="w-full bg-gray-900 text-white py-3 rounded-lg text-sm font-bold hover:bg-orange-500 transition shadow-md">เพิ่มลงตะกร้า</button>
+                </div>
+            `).join('');
+        }
+
+        // Cart Logic
+        function addToCart(id) {
+            const item = products.find(p => p.id === id);
+            cart.push({...item, cartId: Date.now()});
+            updateCartUI();
+            showToast(`เพิ่ม ${item.name} ลงตะกร้าแล้ว!`);
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(c => c.cartId !== cartId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const container = document.getElementById('cart-items-container');
+            const subtotalEl = document.getElementById('subtotal-el');
+            const grandTotalEl = document.getElementById('grand-total-el');
+            
+            if(cart.length === 0) {
+                container.innerHTML = '<div class="bg-white p-20 text-center rounded-3xl border border-dashed border-gray-300 text-gray-400">ตะกร้าว่างเปล่า...</div>';
+                subtotalEl.innerText = "฿0";
+                grandTotalEl.innerText = "฿0";
+                return;
+            }
+
+            let sum = 0;
+            container.innerHTML = cart.map(item => {
+                sum += item.price;
+                return `
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                        <div class="flex items-center space-x-6">
+                            <img src="${item.img}" class="w-16 h-16 object-cover rounded-lg bg-gray-100">
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-lg">${item.name}</h4>
+                                <p class="text-red-500 font-bold">฿${item.price.toLocaleString()}</p>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.cartId})" class="text-gray-300 hover:text-red-600 transition text-2xl"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+            }).join('');
+            
+            subtotalEl.innerText = `฿${sum.toLocaleString()}`;
+            grandTotalEl.innerText = `฿${sum.toLocaleString()}`;
+        }
+
+        // Auth Logic
+        function toggleAuthMode(mode) {
+            if(mode === 'login') {
+                document.getElementById('login-form-div').classList.remove('hidden');
+                document.getElementById('register-form-div').classList.add('hidden');
+                document.getElementById('login-tab-btn').className = "flex-1 py-3 font-bold text-red-600 border-b-4 border-red-600";
+                document.getElementById('register-tab-btn').className = "flex-1 py-3 font-bold text-gray-400";
+            } else {
+                document.getElementById('login-form-div').classList.add('hidden');
+                document.getElementById('register-form-div').classList.remove('hidden');
+                document.getElementById('register-tab-btn').className = "flex-1 py-3 font-bold text-red-600 border-b-4 border-red-600";
+                document.getElementById('login-tab-btn').className = "flex-1 py-3 font-bold text-gray-400";
+            }
+        }
+
+        function handleAuth(e, msg) {
+            e.preventDefault();
+            const nameInput = document.getElementById('reg-name').value;
+            user = nameInput || "คุณลูกค้า";
+            document.getElementById('nav-user').innerHTML = `<i class="fas fa-user-circle mr-1"></i> ${user}`;
+            showToast(`${msg}สำเร็จแล้ว! ยินดีต้อนรับ`);
+            navigateTo('home');
+        }
+
+        function finishOrder() {
+            if(cart.length === 0) return showToast('กรุณาเลือกสินค้าก่อนครับ');
+            showToast('ขอบคุณที่อุดหนุน! แจ้งชำระเงินเรียบร้อย เราจะรีบส่งของให้ครับ');
+            cart = [];
+            updateCartUI();
+            setTimeout(() => navigateTo('home'), 2000);
+        }
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translate(-50%, 0)';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, 20px)';
+            }, 3000);
+        }
+
+        // Init
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
